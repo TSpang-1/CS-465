@@ -25,6 +25,22 @@ app.use(express.static(path.join(__dirname, 'public'), { index: false }));
 
 app.use('/', indexRouter);
 app.use('/travel', travelRouter);
+
+// Enable CORS for the Angular admin application
+app.use('/api', (req, res, next) => {
+  res.header('Access-Control-Allow-Origin', 'http://localhost:4200');
+  res.header('Access-Control-Allow-Headers',
+    'Origin, X-Requested-With, Content-Type, Accept, Authorization');
+  res.header('Access-Control-Allow-Methods',
+    'GET, POST, PUT, DELETE, OPTIONS');
+
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(204);
+  }
+
+  next();
+});
+
 app.use('/api', apiRouter);
 
 app.use((req, res, next) => next(createError(404)));

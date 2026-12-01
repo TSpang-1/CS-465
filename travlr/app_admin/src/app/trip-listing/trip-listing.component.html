@@ -1,0 +1,14 @@
+<div class="mb-3">
+  <button (click)="addTrip()" class="btn btn-info">
+    Add Trip
+  </button>
+</div>
+
+<div class="row">
+  @for (trip of trips(); track trip.code) {
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+      <app-trip-card [trip]="trip" class="d-block h-100">
+      </app-trip-card>
+    </div>
+  }
+</div>
