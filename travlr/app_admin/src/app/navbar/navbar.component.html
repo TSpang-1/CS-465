@@ -1,0 +1,34 @@
+<nav class="navbar navbar-expand navbar-light bg-light px-4">
+
+    <a class="navbar-brand me-4" routerLink="/">
+        <img src="/assets/images/logo.png"
+             alt="Travlr Getaways">
+    </a>
+
+    <div class="navbar-nav">
+        <a class="nav-link"
+           routerLink="/"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }">
+            Trips(Current)
+        </a>
+    </div>
+
+    <div class="ms-auto me-3">
+
+        <a class="btn btn-outline-primary"
+           routerLink="/login"
+           *ngIf="!isLoggedIn()">
+            Log In
+        </a>
+
+        <button type="button"
+                class="btn btn-outline-primary"
+                (click)="onLogout()"
+                *ngIf="isLoggedIn()">
+            Log Out
+        </button>
+
+    </div>
+
+</nav>
